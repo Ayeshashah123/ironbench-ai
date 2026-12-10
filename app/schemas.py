@@ -31,7 +31,7 @@ class RepairPlan(BaseModel):
 
 
 class DiagnosticResponse(BaseModel):
-    brand: str = Field(default="IronBench AI")
+    engine_name: str = Field(default="IronBench AI", description="Always set to 'IronBench AI'")
     stage: Literal["TRIAGE", "VERIFY", "SOLVE"] = Field(
         ...,
         description="TRIAGE if critical info is missing; VERIFY if a 5-min test is needed first; SOLVE if confirmed or clear visual fault."

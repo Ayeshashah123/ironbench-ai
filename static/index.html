@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronBench AI — Vintage Garage &amp; Mechanical Restoration Manual</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-garage: #1b1916;
+      --paper: #f3ead8;
+      --paper-dark: #e6dac1;
+      --ink: #231f1a;
+      --brass: #b87a28;
+      --rust: #9e3824;
+      --olive: #3b4a36;
+    }
+    body {
+      background-color: var(--bg-garage);
+      background-image: radial-gradient(circle at 20% 20%, #26221d 0%, #161411 100%);
+      color: var(--ink);
+      font-family: 'Courier Prime', monospace;
+    }
+    .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
+    .manual-card {
+      background-color: var(--paper);
+      background-image: linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(184,122,40,0.06));
+      border: 2px solid #8c7758;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45), inset 0 0 24px rgba(139,115,85,0.18);
+      border-radius: 6px;
+    }
+    .manual-subcard {
+      background-color: var(--paper-dark);
+      border: 1px solid #a89374;
+      border-radius: 4px;
+    }
+    .vintage-input {
+      background-color: #fbf6ec;
+      border: 1.5px solid #8c7758;
+      border-radius: 4px;
+      color: #1f1b16;
+      font-family: 'Courier Prime', monospace;
+    }
+    .vintage-input:focus {
+      outline: none;
+      border-color: var(--rust);
+      box-shadow: 0 0 0 2px rgba(158,56,36,0.2);
+    }
+    .stamp {
+      border: 2px solid currentColor;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      transform: rotate(-1.5deg);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <!-- Vintage Oiled-Iron & Brass Header -->
+  <header class="border-b-4 border-[#b87a28] bg-[#14120f] text-[#f3ead8] sticky top-0 z-20 shadow-xl">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-full border-2 border-[#b87a28] bg-[#26211b] text-[#e5a94c] font-serif-title font-black flex items-center justify-center text-xl shadow-inner">
+          IB
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-title font-black text-xl tracking-wide text-[#f7eedc]">IRONBENCH AI</h1>
+            <span class="text-[10px] px-2 py-0.5 border border-[#b87a28] text-[#e5a94c] uppercase tracking-widest">Est. Workshop Edition</span>
+          </div>
+          <p class="text-xs text-[#b8ab96]">Multimodal Classic Restoration &amp; Universal Mechanical Diagnostics</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <span class="px-2.5 py-1 border border-[#5f7856] bg-[#232e20] text-[#a7cc9b] uppercase tracking-wider">● Bench Active</span>
+        <a href="/docs" target="_blank" class="text-[#e5a94c] hover:underline uppercase tracking-wider">Tech API</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Left Column: Job Card Intake -->
+    <section class="lg:col-span-5 space-y-4">
+      <div class="manual-card p-5 space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-[#8c7758] pb-2.5">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-[#7a664b] block">Form No. IB-104</span>
+            <h2 class="font-serif-title font-bold text-lg text-[#231f1a]">Workshop Job Intake</h2>
+          </div>
+          <button type="button" onclick="resetForm()" class="text-xs px-2 py-1 border border-[#8c7758] hover:bg-[#e6dac1] text-[#5c4d38]">Clear Sheet</button>
+        </div>
+
+        <!-- Quick Presets -->
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-bold text-[#5c4d38] mb-2">Sample Bay Vehicles:</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="loadPreset('w123')" class="text-xs px-2.5 py-1 bg-[#e6dac1] hover:bg-[#d9c8a7] text-[#231f1a] border border-[#8c7758] font-bold">1984 W123 240D</button>
+            <button type="button" onclick="loadPreset('prado')" class="text-xs px-2.5 py-1 bg-[#e6dac1] hover:bg-[#d9c8a7] text-[#231f1a] border border-[#8c7758] font-bold">1986 Prado 70 4x4</button>
+            <button type="button" onclick="loadPreset('haval')" class="text-xs px-2.5 py-1 bg-[#e6dac1] hover:bg-[#d9c8a7] text-[#231f1a] border border-[#8c7758] font-bold">2023 Haval H6</button>
+          </div>
+        </div>
+
+        <form id="diagForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3d3428] mb-1">1. Chassis, Year &amp; Engine *</label>
+            <input id="vehicle_info" type="text" required placeholder="e.g., 1984 Mercedes-Benz W123 240D" class="vintage-input w-full px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3d3428] mb-1">2. Reported Fault / Symptom *</label>
+            <textarea id="symptom_description" rows="3" required placeholder="Describe smoke, shifting, cold-start sound, or rust (English or Roman Urdu)..." class="vintage-input w-full px-3 py-2 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3d3428] mb-1">3. OBD-II / Gauge Readings <span class="font-normal text-[#7a664b]">(If equipped)</span></label>
+            <input id="obd_codes" type="text" placeholder="e.g., P0171 or 'No OBD - Mechanical'" class="vintage-input w-full px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3d3428] mb-1">4. Bench Test Result <span class="font-normal text-[#7a664b]">(Optional)</span></label>
+            <input id="previous_test_result" type="text" placeholder="e.g., Vacuum held 15 inHg, engine shut off cleanly" class="vintage-input w-full px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3d3428] mb-1">5. Inspection Photographs <span class="font-normal text-[#7a664b]">(Max 3)</span></label>
+            <input id="photos" type="file" accept="image/*" multiple onchange="previewImages()" class="block w-full text-xs text-[#4f4334] file:mr-3 file:py-1.5 file:px-3 file:border file:border-[#8c7758] file:text-xs file:font-bold file:bg-[#e6dac1] file:text-[#231f1a] hover:file:bg-[#d9c8a7] cursor-pointer" />
+            <div id="photoPreview" class="flex gap-2 mt-2"></div>
+          </div>
+
+          <button id="submitBtn" type="submit" class="w-full py-3 px-4 bg-[#9e3824] hover:bg-[#822c1b] text-[#f7eedc] border-2 border-[#591b0f] font-bold text-sm uppercase tracking-widest shadow-md transition flex items-center justify-center gap-2">
+            <span>Inspect &amp; Diagnose Vehicle</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right Column: Shop Manual Output -->
+    <section class="lg:col-span-7 space-y-4">
+      <!-- Empty State -->
+      <div id="emptyState" class="manual-card p-8 text-center space-y-3">
+        <div class="w-14 h-14 rounded-full border-2 border-[#8c7758] bg-[#e6dac1] mx-auto flex items-center justify-center text-[#9e3824] text-2xl font-serif-title font-black">⚙</div>
+        <h3 class="font-serif-title text-xl font-bold text-[#231f1a]">Awaiting Inspection Sheet</h3>
+        <p class="text-sm text-[#4f4334] max-w-md mx-auto leading-relaxed">Fill in the vehicle details on the left or choose a sample classic/4x4 vehicle. IronBench AI tailors its fault tree specifically to your vehicle’s mechanical era.</p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="hidden manual-card p-8 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-[#9e3824] border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm font-bold uppercase tracking-wider text-[#9e3824]">Consulting Technical Service Bulletins &amp; Fault Tree...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="hidden manual-card p-5 border-[#9e3824] bg-[#f7dcd7] text-[#6e1f11] text-sm font-bold"></div>
+
+      <!-- Result Container -->
+      <div id="resultContainer" class="hidden space-y-4">
+        <!-- Stamp Header -->
+        <div class="manual-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="stageBadge" class="stamp px-3 py-1 text-xs"></span>
+            <span id="eraBadge" class="px-2.5 py-1 text-xs bg-[#e6dac1] text-[#231f1a] border border-[#8c7758] font-bold"></span>
+            <span id="catBadge" class="px-2.5 py-1 text-xs bg-[#e6dac1] text-[#4f4334] border border-[#8c7758]"></span>
+          </div>
+          <span id="severityBadge" class="text-xs font-bold px-2.5 py-1 border"></span>
+        </div>
+
+        <!-- Roman Urdu Ustad Note -->
+        <div class="manual-card p-4 border-l-8 border-l-[#b87a28]">
+          <div class="text-[11px] uppercase tracking-widest font-bold text-[#8a5816] mb-1">Ustad Workshop Note (Roman Urdu)</div>
+          <p id="urduSummary" class="text-sm text-[#231f1a] font-bold leading-relaxed"></p>
+        </div>
+
+        <!-- Visual Findings -->
+        <div id="visualSection" class="hidden manual-card p-4 space-y-2 border-l-8 border-l-[#3b4a36]">
+          <h3 class="font-serif-title font-bold text-base text-[#2b3827]">Visual Forensics &amp; Rust Grading</h3>
+          <ul id="visualList" class="list-disc list-inside text-sm text-[#231f1a] space-y-1"></ul>
+        </div>
+
+        <!-- Triage Questions -->
+        <div id="triageSection" class="hidden manual-card p-4 space-y-2 border-l-8 border-l-[#6b4c7a]">
+          <h3 class="font-serif-title font-bold text-base text-[#4a3257]">Mechanic Triage Checklist</h3>
+          <ul id="triageList" class="list-decimal list-inside text-sm text-[#231f1a] space-y-1.5"></ul>
+        </div>
+
+        <!-- Probable Root Causes -->
+        <div id="causesSection" class="hidden manual-card p-4 space-y-3">
+          <h3 class="font-serif-title font-bold text-base text-[#231f1a] border-b border-[#8c7758] pb-1">Probable Root Causes (Ranked)</h3>
+          <div id="causesList" class="space-y-3"></div>
+        </div>
+
+        <!-- 5-Minute Verification Test -->
+        <div id="verifySection" class="hidden manual-card p-4 space-y-3 border-2 border-[#3b4a36]">
+          <div class="flex items-center justify-between border-b border-dashed border-[#8c7758] pb-1.5">
+            <h3 class="font-serif-title font-bold text-base text-[#2b3827]">5-Minute Bench Verification Test</h3>
+            <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 bg-[#3b4a36] text-[#f3ead8]">Verify Before Replacing Parts</span>
+          </div>
+          <p id="testName" class="font-bold text-[#231f1a] text-base"></p>
+          <div id="toolsChips" class="flex flex-wrap gap-1.5"></div>
+          <ol id="testSteps" class="list-decimal list-inside text-sm text-[#231f1a] space-y-1.5"></ol>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+            <div class="p-3 bg-[#dfe8dc] border border-[#3b4a36] text-[#1f2b1c]">
+              <strong class="block uppercase tracking-wider text-[#2b3827] mb-0.5">✓ Pass Condition:</strong>
+              <span id="passCond"></span>
+            </div>
+            <div class="p-3 bg-[#f2deda] border border-[#9e3824] text-[#3b150e]">
+              <strong class="block uppercase tracking-wider text-[#9e3824] mb-0.5">✕ Fail Condition:</strong>
+              <span id="failCond"></span>
+            </div>
+          </div>
+
+          <!-- Interactive Follow-up Bar -->
+          <div class="pt-3 border-t-2 border-dashed border-[#8c7758] space-y-2">
+            <label class="block text-xs font-bold text-[#2b3827]">Log Test Observation to Unlock Final Repair Procedure:</label>
+            <div class="flex gap-2">
+              <input id="quickTestInput" type="text" placeholder="e.g., Vacuum bled to 0 in 2 sec; actuator failed..." class="vintage-input flex-1 px-3 py-2 text-xs" />
+              <button type="button" onclick="submitFollowUpTest()" class="px-3.5 py-2 bg-[#3b4a36] hover:bg-[#2c3828] text-[#f3ead8] font-bold text-xs uppercase tracking-wider whitespace-nowrap">Log Result →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repair & Restoration Plan -->
+        <div id="repairSection" class="hidden manual-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#8c7758] pb-1.5">
+            <h3 class="font-serif-title font-bold text-base text-[#231f1a]">Shop Manual Repair &amp; Restoration Procedure</h3>
+            <span id="restorationBadge" class="text-xs font-bold px-2.5 py-0.5 bg-[#e6dac1] text-[#8a5816] border border-[#8c7758]"></span>
+          </div>
+          <ol id="repairSteps" class="list-decimal list-inside text-sm text-[#231f1a] space-y-1.5"></ol>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#5c4d38] mb-1.5">Parts &amp; Workshop Consumables:</p>
+            <div id="partsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="p-3 bg-[#f2deda] border-2 border-[#9e3824] text-xs text-[#4a180f]">
+            <strong class="uppercase tracking-wider text-[#9e3824]">⚠ Shop Safety Notice: </strong><span id="safetyWarning"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const presets = {
+      w123: {
+        vehicle: "1984 Mercedes-Benz W123 240D",
+        symptom: "Car shifts super hard between 1st and 2nd gear and engine keeps running for 5 seconds after turning the key off",
+        obd: ""
+      },
+      prado: {
+        vehicle: "1986 Toyota Land Cruiser Prado LJ70 2L-T",
+        symptom: "Clicking noise from front right wheel on tight turns in 4WD and thick black grease leaking onto inner tire",
+        obd: ""
+      },
+      haval: {
+        vehicle: "2023 Haval H6 1.5T",
+        symptom: "Hesitation under hard acceleration uphill and whistling sound from engine bay",
+        obd: "P0299 Turbocharger Underboost, LTFT +14%"
+      }
+    };
+
+    function loadPreset(key) {
+      const p = presets[key];
+      document.getElementById("vehicle_info").value = p.vehicle;
+      document.getElementById("symptom_description").value = p.symptom;
+      document.getElementById("obd_codes").value = p.obd;
+      document.getElementById("previous_test_result").value = "";
+    }
+
+    function resetForm() {
+      document.getElementById("diagForm").reset();
+      document.getElementById("photoPreview").innerHTML = "";
+      document.getElementById("resultContainer").classList.add("hidden");
+      document.getElementById("errorState").classList.add("hidden");
+      document.getElementById("emptyState").classList.remove("hidden");
+    }
+
+    function previewImages() {
+      const container = document.getElementById("photoPreview");
+      container.innerHTML = "";
+      const files = Array.from(document.getElementById("photos").files).slice(0, 3);
+      files.forEach(file => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.className = "w-16 h-16 object-cover border-2 border-[#8c7758] p-0.5 bg-white";
+        container.appendChild(img);
+      });
+    }
+
+    function submitFollowUpTest() {
+      const val = document.getElementById("quickTestInput").value.trim();
+      if (!val) return;
+      document.getElementById("previous_test_result").value = val;
+      document.getElementById("diagForm").dispatchEvent(new Event("submit"));
+    }
+
+    document.getElementById("diagForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Inspecting...";
+
+      document.getElementById("emptyState").classList.add("hidden");
+      document.getElementById("errorState").classList.add("hidden");
+      document.getElementById("resultContainer").classList.add("hidden");
+      document.getElementById("loadingState").classList.remove("hidden");
+
+      const formData = new FormData();
+      formData.append("vehicle_info", document.getElementById("vehicle_info").value);
+      formData.append("symptom_description", document.getElementById("symptom_description").value);
+      const obd = document.getElementById("obd_codes").value.trim();
+      const prevTest = document.getElementById("previous_test_result").value.trim();
+      if (obd) formData.append("obd_codes", obd);
+      if (prevTest) formData.append("previous_test_result", prevTest);
+
+      const files = document.getElementById("photos").files;
+      for (let i = 0; i < Math.min(files.length, 3); i++) {
+        formData.append("photos", files[i]);
+      }
+
+      try {
+        const res = await fetch("/diagnose", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Diagnostic request failed");
+        renderResult(data);
+      } catch (err) {
+        const errBox = document.getElementById("errorState");
+        errBox.textContent = "BENCH ERROR: " + err.message;
+        errBox.classList.remove("hidden");
+      } finally {
+        document.getElementById("loadingState").classList.add("hidden");
+        btn.disabled = false;
+        btn.innerHTML = "<span>Inspect &amp; Diagnose Vehicle</span>";
+      }
+    });
+
+    function renderResult(d) {
+      const stageBadge = document.getElementById("stageBadge");
+      stageBadge.textContent = "STAGE: " + d.stage;
+      stageBadge.className = "stamp px-3 py-1 text-xs " + (
+        d.stage === "SOLVE" ? "text-[#2b3827] bg-[#dfe8dc]" :
+        d.stage === "VERIFY" ? "text-[#8a5816] bg-[#f5e7cc]" :
+        "text-[#4a3257] bg-[#eadff0]"
+      );
+
+      document.getElementById("eraBadge").textContent = d.vehicle_era_mode.replaceAll("_", " ");
+      document.getElementById("catBadge").textContent = d.vehicle_category.replaceAll("_", " ");
+      document.getElementById("urduSummary").textContent = d.urdu_summary;
+
+      const visSec = document.getElementById("visualSection");
+      if (d.visual_findings && d.visual_findings.length) {
+        document.getElementById("visualList").innerHTML = d.visual_findings.map(v => `<li>${v}</li>`).join("");
+        visSec.classList.remove("hidden");
+      } else visSec.classList.add("hidden");
+
+      const triSec = document.getElementById("triageSection");
+      if (d.triage_questions && d.triage_questions.length) {
+        document.getElementById("triageList").innerHTML = d.triage_questions.map(q => `<li>${q}</li>`).join("");
+        triSec.classList.remove("hidden");
+      } else triSec.classList.add("hidden");
+
+      const causesSec = document.getElementById("causesSection");
+      if (d.probable_root_causes && d.probable_root_causes.length) {
+        document.getElementById("causesList").innerHTML = d.probable_root_causes.map(c => `
+          <div class="manual-subcard p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-[#231f1a]">#${c.rank} ${c.component}</span>
+              <span class="text-xs font-bold text-[#9e3824]">${c.confidence_percent}% PROBABILITY</span>
+            </div>
+            <div class="w-full bg-[#cbbba0] h-2 border border-[#8c7758]">
+              <div class="bg-[#9e3824] h-full" style="width: ${c.confidence_percent}%"></div>
+            </div>
+            <p class="text-xs text-[#3d3428] leading-relaxed">${c.reasoning}</p>
+          </div>
+        `).join("");
+        causesSec.classList.remove("hidden");
+      } else causesSec.classList.add("hidden");
+
+      const verSec = document.getElementById("verifySection");
+      if (d.verification_test) {
+        document.getElementById("testName").textContent = d.verification_test.test_name;
+        document.getElementById("toolsChips").innerHTML = d.verification_test.tools_needed.map(t =>
+          `<span class="text-[11px] px-2 py-0.5 bg-[#e6dac1] text-[#231f1a] border border-[#8c7758] font-bold">🔧 ${t}</span>`
+        ).join("");
+        document.getElementById("testSteps").innerHTML = d.verification_test.steps.map(s => `<li>${s}</li>`).join("");
+        document.getElementById("passCond").textContent = d.verification_test.pass_condition;
+        document.getElementById("failCond").textContent = d.verification_test.fail_condition;
+        verSec.classList.remove("hidden");
+      } else verSec.classList.add("hidden");
+
+      const repSec = document.getElementById("repairSection");
+      const sevBadge = document.getElementById("severityBadge");
+      if (d.repair_plan) {
+        sevBadge.textContent = d.repair_plan.severity;
+        sevBadge.className = "text-xs font-bold px-2.5 py-1 border " + (
+          d.repair_plan.severity.startsWith("High") ? "bg-[#f2deda] text-[#9e3824] border-[#9e3824]" :
+          d.repair_plan.severity.startsWith("Moderate") ? "bg-[#f5e7cc] text-[#8a5816] border-[#b87a28]" :
+          "bg-[#dfe8dc] text-[#2b3827] border-[#3b4a36]"
+        );
+        document.getElementById("restorationBadge").textContent = d.repair_plan.restoration_classification;
+        document.getElementById("repairSteps").innerHTML = d.repair_plan.steps.map(s => `<li>${s}</li>`).join("");
+        document.getElementById("partsList").innerHTML = d.repair_plan.parts_and_consumables.map(p =>
+          `<span class="text-xs px-2.5 py-1 bg-[#e6dac1] text-[#231f1a] border border-[#8c7758] font-bold">${p}</span>`
+        ).join("");
+        document.getElementById("safetyWarning").textContent = d.repair_plan.workshop_safety_warning;
+        repSec.classList.remove("hidden");
+      } else {
+        sevBadge.textContent = "";
+        repSec.classList.add("hidden");
+      }
+
+      document.getElementById("resultContainer").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

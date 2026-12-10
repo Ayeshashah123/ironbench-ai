@@ -1,24 +1,31 @@
-﻿from typing import List, Optional, Tuple, Union
+﻿from pathlib import Path
+from typing import List, Optional, Tuple, Union
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from app.schemas import DiagnosticResponse
 from app.llm_client import run_diagnostic_llm
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+STATIC_DIR = BASE_DIR / "static"
 
 app = FastAPI(
     title="IronBench AI",
     description="Universal Multimodal Automotive & Restoration Diagnostic Engine",
-    version="0.2.1"
+    version="0.3.0"
 )
+
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.get("/", include_in_schema=False)
-def root():
-    return RedirectResponse(url="/docs")
+def serve_ui():
+    return FileResponse(str(STATIC_DIR / "index.html"))
 
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "service": "IronBench AI", "version": "0.2.1"}
+    return {"status": "ok", "service": "IronBench AI", "version": "0.3.0"}
 
 
 @app.post("/diagnose", response_model=DiagnosticResponse)
