@@ -1,18 +1,24 @@
-﻿from typing import List, Optional, Tuple
+﻿from typing import List, Optional, Tuple, Union
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import RedirectResponse
 from app.schemas import DiagnosticResponse
 from app.llm_client import run_diagnostic_llm
 
 app = FastAPI(
     title="IronBench AI",
     description="Universal Multimodal Automotive & Restoration Diagnostic Engine",
-    version="0.2.0"
+    version="0.2.1"
 )
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "service": "IronBench AI", "version": "0.2.0"}
+    return {"status": "ok", "service": "IronBench AI", "version": "0.2.1"}
 
 
 @app.post("/diagnose", response_model=DiagnosticResponse)
@@ -21,22 +27,29 @@ async def diagnose_vehicle(
     symptom_description: str = Form(..., description="Describe the issue in English or Roman Urdu"),
     obd_codes: Optional[str] = Form(None, description="Optional OBD-II codes & freeze frame, e.g., 'P0171, STFT +18%'"),
     previous_test_result: Optional[str] = Form(None, description="Optional result from a verification test"),
-    photos: Optional[List[UploadFile]] = File(None, description="Up to 3 photos of engine bay, rust, smoke, or parts")
+    photos: Optional[List[Union[UploadFile, str]]] = File(None, description="Up to 3 photos of engine bay, rust, smoke, or parts")
 ):
+    clean_obd = obd_codes.strip() if obd_codes and obd_codes.strip() not in ("", "string") else None
+    clean_test = previous_test_result.strip() if previous_test_result and previous_test_result.strip() not in ("", "string") else None
+
     user_text = f"""
     Vehicle: {vehicle_info}
     Reported Symptom: {symptom_description}
-    OBD-II Codes / Live Data: {obd_codes or "None (No OBD port or not scanned)"}
-    Verification Test Result: {previous_test_result or "Not performed yet"}
+    OBD-II Codes / Live Data: {clean_obd or "None (No OBD port or not scanned)"}
+    Verification Test Result: {clean_test or "Not performed yet"}
     """.strip()
 
     images: List[Tuple[bytes, str]] = []
     if photos:
-        for photo in photos[:3]:
-            raw_bytes = await photo.read()
+        for item in photos:
+            if isinstance(item, str) or not getattr(item, "filename", None):
+                continue
+            raw_bytes = await item.read()
             if raw_bytes:
-                mime_type = photo.content_type or "image/jpeg"
+                mime_type = item.content_type or "image/jpeg"
                 images.append((raw_bytes, mime_type))
+            if len(images) >= 3:
+                break
 
     try:
         return run_diagnostic_llm(user_text=user_text, images=images)
