@@ -1,4 +1,6 @@
-﻿venv/
+﻿.env
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+venv/
+manuals/*.pdf
+!manuals/.gitkeep
