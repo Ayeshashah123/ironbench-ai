@@ -1,8 +1,9 @@
 ﻿
 fastapi==0.167.0
-openai==3.66.0
+google-genai==3.9.0
 pydantic==2.14.4
 pydantic_core==2.50.5
+python-dotenv==1.2.4
 python-multipart==0.0.34
 uvicorn==0.56.0
 
